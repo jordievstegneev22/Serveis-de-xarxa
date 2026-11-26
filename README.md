@@ -47,7 +47,6 @@ Comandes bàsiques de DNS i diagnosi de la resolució de noms.
 | RA | UD | Tasca | Estat | Carpeta |
 | --- | --- | --- | :---: | --- |
 | RA01 | UD0 | Instal·lació i documentació d'Ubuntu Server | pendent | [Obrir](RA01/UD0_Ubuntu_Server/Installacio_Documentacio_Ubuntu_Server/) |
-| RA01 | UD1 | AA1 – Xarxes TCP/IP | pendent | [Obrir](RA01/UD1_Repas_TCP_IP/AA1_Xarxes_TCP_IP/) |
 | RA01 | UD1 | Repàs de xarxes TCP/IP | pendent | [Obrir](RA01/UD1_Repas_TCP_IP/Repas_Xarxes_TCP_IP/) |
 | RA01 | UD2 | AA2 – Avaluació Server DHCP (Tasca) | en curs | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Avaluacio_Server_DHCP/) |
 | RA01 | UD2 | AA2 – Avaluació i anàlisi Kea DHCP | pendent | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Avaluacio_Analisi_Kea_DHCP/) |
