@@ -11,6 +11,7 @@
 - [`Pindola_DNS_Jordi.mp4`](Pindola_DNS_Jordi.mp4) – píndola formativa en vídeo (6:09).
 - [`Mapa_conceptual_DNS.pdf`](Mapa_conceptual_DNS.pdf) – mapa conceptual del DNS.
 - [`Imatges/`](Imatges/) – 9 captures de les comandes.
+- [`AA1 Diagnosi DNS.zip`](<AA1 Diagnosi DNS.zip>) – tota l'activitat comprimida en un sol fitxer.
 
 ## Ús d'IA
 
