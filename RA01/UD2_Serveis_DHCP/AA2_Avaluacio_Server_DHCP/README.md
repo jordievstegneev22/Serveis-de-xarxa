@@ -1,4 +1,4 @@
-# AA2 – Servidor DHCP amb Kea
+# AA2 – Avaluació Server DHCP (Tasca)
 
 **Descripció:** Instal·lació i configuració d'un servidor DHCP amb Kea sobre Ubuntu Server 24.04, comprovació des d'un client Zorin OS, captura del procés DORA amb Wireshark i reserva d'IP per adreça MAC.
 

@@ -1,4 +1,4 @@
-# AA3 – Diagnosi DNS (Projecte de Consultoria DNS – TechCloud Solutions)
+# AA1 – Diagnosi DNS (Projecte de Consultoria DNS – TechCloud Solutions)
 
 **Descripció:** Píndola formativa en vídeo i mapa conceptual sobre el funcionament del DNS, i diagnosi de la resolució de noms amb `dig`, `nslookup` i mDNS.
 

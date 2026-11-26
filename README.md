@@ -49,10 +49,10 @@ Comandes bàsiques de DNS i diagnosi de la resolució de noms.
 | RA01 | UD0 | Instal·lació i documentació d'Ubuntu Server | pendent | [Obrir](RA01/UD0_Ubuntu_Server/Installacio_Documentacio_Ubuntu_Server/) |
 | RA01 | UD1 | AA1 – Xarxes TCP/IP | pendent | [Obrir](RA01/UD1_Repas_TCP_IP/AA1_Xarxes_TCP_IP/) |
 | RA01 | UD1 | Repàs de xarxes TCP/IP | pendent | [Obrir](RA01/UD1_Repas_TCP_IP/Repas_Xarxes_TCP_IP/) |
-| RA01 | UD2 | AA2 – Servidor DHCP amb Kea | en curs | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Servidor_DHCP/) |
-| RA01 | UD2 | AA3 – Kea: avaluació i anàlisi | pendent | [Obrir](RA01/UD2_Serveis_DHCP/AA3_Kea_Avaluacio_Analisi/) |
-| RA02 | UD3 | AA2 – Comandes bàsiques DNS | pendent | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA2_Comandes_Basiques_DNS/) |
-| RA02 | UD3 | AA3 – Diagnosi DNS | en curs | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA3_Diagnosi_DNS/) |
+| RA01 | UD2 | AA2 – Avaluació Server DHCP (Tasca) | en curs | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Avaluacio_Server_DHCP/) |
+| RA01 | UD2 | AA2 – Avaluació i anàlisi Kea DHCP | pendent | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Avaluacio_Analisi_Kea_DHCP/) |
+| RA02 | UD3 | AA1 – Diagnosi DNS | en curs | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA1_Diagnosi_DNS/) |
+| RA02 | UD3 | AA2 – Comandes DNS | pendent | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA2_Comandes_DNS/) |
 
 **Llegenda:** pendent = encara no començada · en curs = en elaboració · lliurada = entregada al Moodle
 

@@ -1,4 +1,4 @@
-# AA2 – Comandes bàsiques DNS
+# AA2 – Comandes DNS
 
 **Descripció:** Pendent d'afegir quan es lliuri l'activitat.
 
