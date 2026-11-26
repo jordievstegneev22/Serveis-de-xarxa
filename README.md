@@ -1,63 +1,65 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,2,5,30&height=180&section=header&text=Serveis%20de%20Xarxa&fontSize=50&fontColor=ffffff&desc=MP%200227%20-%202n%20SMX&descSize=18&descAlignY=72&animation=fadeIn"/>
-</p>
+# 0227 Serveis en Xarxa
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Ubuntu_Server-24.04_LTS-E95420?style=for-the-badge&logo=ubuntu&logoColor=white">
-  <img src="https://img.shields.io/badge/Zorin_OS-Client-15A6F0?style=for-the-badge&logo=linux&logoColor=white">
-  <img src="https://img.shields.io/badge/VirtualBox-VM-183A61?style=for-the-badge&logo=virtualbox&logoColor=white">
-  <img src="https://img.shields.io/badge/Kea-DHCP-0A9EDC?style=for-the-badge&logo=isc&logoColor=white">
-  <img src="https://img.shields.io/badge/Wireshark-An%C3%A0lisi-1679A7?style=for-the-badge&logo=wireshark&logoColor=white">
-</p>
+**Alumne:** Jordi Evstegneev
+**Cicle:** CFGM Sistemes Microinformàtics i Xarxes (SMX) – 2n curs
+**Mòdul:** 0227 Serveis en Xarxa
 
-<p align="center">
-  <img src="https://img.shields.io/github/last-commit/jordievstegneev22/Serveis-de-xarxa?style=flat-square&color=blue">
-  <img src="https://img.shields.io/github/repo-size/jordievstegneev22/Serveis-de-xarxa?style=flat-square&color=green">
-  <img src="https://img.shields.io/github/commit-activity/m/jordievstegneev22/Serveis-de-xarxa?style=flat-square&color=orange">
-</p>
+## Presentació
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,2,5,30&height=3"/>
+Aquest repositori és el registre de les meves entregues del mòdul 0227 Serveis en Xarxa durant el curs. Està organitzat per resultats d'aprenentatge (RA) i unitats didàctiques (UD). Cada activitat té la seva carpeta, amb un `README.md` que en resumeix el contingut i una carpeta `Imatges/` per a les captures.
 
-## 📂 Contingut
+## Estructura
 
-| | Activitat | Descripció | Estat |
-| :--: | --- | --- | :--: |
-| 🖧 | [**AA2 · Avaluació Server DHCP**](./AA2-Avaluaci-Server-DHCP.d.d.d.d) | Desplegament i configuració d'un servidor DHCP amb Kea, comprovació des del client i anàlisi del procés DORA. | ✅ |
-| 🔜 | *Properes activitats* | El repositori s'anirà ampliant durant el curs. | ⏳ |
+```
+0227-Serveis-en-Xarxa/
+├── README.md
+├── IA/
+├── RA01/
+│   ├── UD0_Ubuntu_Server/
+│   ├── UD1_Repas_TCP_IP/
+│   └── UD2_Serveis_DHCP/
+└── RA02/
+    └── UD3_Serveis_de_Nom_DNS/
+```
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,2,5,30&height=3"/>
+## RA01
 
-<details>
-<summary>🛠️ <b>Entorn de treball</b> (clica per desplegar)</summary>
+### UD0 – Ubuntu Server
 
-<br>
+Instal·lació i documentació d'Ubuntu Server.
 
-| Component | Eina |
-| --- | --- |
-| 🖥️ Servidor | Ubuntu Server 24.04 LTS |
-| 💻 Client | Zorin OS Core |
-| 📦 Virtualització | VirtualBox |
-| 🌍 Serveis | Kea DHCP · Netplan · SSH |
-| 🔍 Anàlisi | Wireshark |
+### UD1 – Repàs TCP/IP
 
-</details>
+Repàs dels conceptes de xarxes TCP/IP.
 
-<details>
-<summary>📋 <b>Com està organitzat</b></summary>
+### UD2 – Serveis DHCP
 
-<br>
+Teoria del protocol DHCP i configuració d'un servidor DHCP amb Kea.
 
-Cada activitat té la seva carpeta amb el document de lliurament i les captures
-que serveixen d'evidència. En les pràctiques es documenta el **valor esperat**,
-el **valor observat** i la **conclusió** de cada comprovació.
+## RA02
 
-</details>
+### UD3 – Serveis de nom (DNS)
 
-> [!NOTE]
-> Repositori acadèmic del cicle de Sistemes Microinformàtics i Xarxes (SMX).
+Teoria del servei de noms, comandes bàsiques de DNS i diagnosi de la resolució de noms.
 
-<p align="center">
-  <sub>👤 <b>Jordi Evstegneev</b> · 2n SMX · Curs 2025–2026</sub>
-</p>
+## Tasques
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,2,5,30&height=120&section=footer"/>
+| RA | UD | Tasca | Estat | Carpeta |
+| --- | --- | --- | :---: | --- |
+| RA01 | UD0 | Instal·lació i documentació d'Ubuntu Server | pendent | [Obrir](RA01/UD0_Ubuntu_Server/Installacio_Documentacio_Ubuntu_Server/) |
+| RA01 | UD1 | AA1 – Xarxes TCP/IP | pendent | [Obrir](RA01/UD1_Repas_TCP_IP/AA1_Xarxes_TCP_IP/) |
+| RA01 | UD1 | Repàs de xarxes TCP/IP | pendent | [Obrir](RA01/UD1_Repas_TCP_IP/Repas_Xarxes_TCP_IP/) |
+| RA01 | UD2 | AA1 – Teoria DHCP | pendent | [Obrir](RA01/UD2_Serveis_DHCP/AA1_Teoria_DHCP/) |
+| RA01 | UD2 | AA2 – Servidor DHCP amb Kea | en curs | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Servidor_DHCP/) |
+| RA01 | UD2 | AA3 – Kea: avaluació i anàlisi | pendent | [Obrir](RA01/UD2_Serveis_DHCP/AA3_Kea_Avaluacio_Analisi/) |
+| RA02 | UD3 | AA1 – Teoria del servei de noms | pendent | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA1_Teoria_ServeiNoms/) |
+| RA02 | UD3 | AA2 – Comandes bàsiques DNS | pendent | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA2_Comandes_Basiques_DNS/) |
+| RA02 | UD3 | AA3 – Diagnosi DNS | en curs | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA3_Diagnosi_DNS/) |
+
+**Llegenda:** pendent = encara no començada · en curs = en elaboració · lliurada = entregada al Moodle
+
+## Ús d'intel·ligència artificial
+
+He utilitzat Claude (Anthropic) per preparar l'estructura d'aquest repositori i redactar els fitxers README. Tot el contingut l'he revisat jo. La conversa completa es troba a la carpeta [IA/](IA/).
+
+L'ús d'IA en cada activitat concreta s'indica a l'apartat "Ús d'IA" del seu README.

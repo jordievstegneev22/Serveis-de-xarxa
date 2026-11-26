@@ -24,7 +24,7 @@ El vídeo explica els conceptes de DNS recolzant-se en el mapa conceptual.
 
 Comanda utilitzada: `ip a`
 
-![Configuració interfícies](img/00_ip_a.png)
+![Configuració interfícies](Imatges/00_ip_a.png)
 
 | Interfície | Mode VirtualBox | IP | MAC | Funció |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Paràmetres estàtics de `enp0s8`: IP 192.168.1.200 · màscara 255.255.255.0 ·
 dig tecnocampus.cat A
 ```
 
-![dig A](img/01_dig_A.png)
+![dig A](Imatges/01_dig_A.png)
 
 **Anàlisi:**
 
@@ -72,7 +72,7 @@ dig tecnocampus.cat A
 dig tecnocampus.cat NS
 ```
 
-![dig NS](img/02_dig_NS.png)
+![dig NS](Imatges/02_dig_NS.png)
 
 **Anàlisi:**
 
@@ -94,7 +94,7 @@ dig tecnocampus.cat NS
 dig tecnocampus.cat SOA
 ```
 
-![dig SOA](img/03_dig_SOA.png)
+![dig SOA](Imatges/03_dig_SOA.png)
 
 **Anàlisi:**
 
@@ -120,7 +120,7 @@ dig tecnocampus.cat SOA
 dig -x 18.172.213.97
 ```
 
-![dig -x](img/04_dig_x.png)
+![dig -x](Imatges/04_dig_x.png)
 
 **Anàlisi:**
 
@@ -144,7 +144,7 @@ nslookup
 > tecnocampus.cat
 ```
 
-![nslookup no autoritatiu](img/05_nslookup_noaut.png)
+![nslookup no autoritatiu](Imatges/05_nslookup_noaut.png)
 
 **Anàlisi:**
 
@@ -162,7 +162,7 @@ nslookup
 > tecnocampus.cat
 ```
 
-![nslookup autoritatiu](img/06_nslookup_aut.png)
+![nslookup autoritatiu](Imatges/06_nslookup_aut.png)
 
 **Anàlisi:**
 
@@ -190,7 +190,7 @@ nslookup
 hostname
 ```
 
-![hostname](img/07_hostname.png)
+![hostname](Imatges/07_hostname.png)
 
 El nom de la màquina virtual és **`usuari-VirtualBox`**. Amb mDNS, s'hi pot accedir des de la xarxa local com a **`usuari-VirtualBox.local`**.
 
@@ -200,7 +200,7 @@ El nom de la màquina virtual és **`usuari-VirtualBox`**. Amb mDNS, s'hi pot ac
 ping usuari-VirtualBox.local
 ```
 
-![ping mDNS](img/08_ping_local.png)
+![ping mDNS](Imatges/08_ping_local.png)
 
 **Anàlisi:**
 
