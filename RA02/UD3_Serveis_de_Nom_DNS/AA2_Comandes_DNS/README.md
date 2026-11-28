@@ -2,7 +2,7 @@
 
 **Descripció:** Pràctica de consultes DNS amb les eines `dig`, `host` i `nslookup`: tipus de registres (A, MX, NS, SOA), servidors concrets, resolució inversa, seguiment de la jerarquia DNS i respostes autoritatives.
 
-**Estat:** en curs
+**Estat:** acabat
 
 ## Fitxers
 
@@ -219,11 +219,12 @@ nslookup
 > google.com
 > set type=A
 > google.com
+> exit
 ```
 
 ![nslookup interactiu](Imatges/17_nslookup_interactiu.png)
 
-Si escrivim `nslookup` sol, entrem en mode interactiu (prompt `>`) i podem fer diverses consultes seguides. Amb `server 8.8.8.8` canviem el servidor, amb `set type=` canviem el tipus de registre: primer surt l'MX (`smtp.google.com`, prioritat 10) i després l'A (`142.251.140.238`). Per sortir s'escriu `exit` (a la captura encara no s'ha escrit).
+Si escrivim `nslookup` sol, entrem en mode interactiu (prompt `>`) i podem fer diverses consultes seguides. Amb `server 8.8.8.8` canviem el servidor, amb `set type=` canviem el tipus de registre: primer surt l'MX (`smtp.google.com`, prioritat 10) i després l'A (`142.251.140.238`). Per sortir del mode interactiu cal escriure **`exit`**; si no, nslookup es queda esperant més consultes amb el prompt `>`.
 
 ---
 
