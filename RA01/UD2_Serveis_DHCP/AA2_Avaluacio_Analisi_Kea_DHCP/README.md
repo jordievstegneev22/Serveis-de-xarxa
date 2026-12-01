@@ -320,7 +320,7 @@ dhcp
 
 Aquest mapa resumeix com es relacionen els elements de l'activitat: el protocol DORA, la configuració de Kea i les eines de comprovació.
 
-<!-- CAPTURA: imatge del mapa conceptual, per exemple ![Mapa conceptual de Kea DHCP](Imatges/14_mapa_conceptual.png) -->
+![Mapa conceptual de Kea DHCP](Imatges/14_mapa_conceptual.png)
 
 ---
 
