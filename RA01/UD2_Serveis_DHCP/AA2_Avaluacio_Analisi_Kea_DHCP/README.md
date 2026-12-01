@@ -31,7 +31,7 @@ Quan un client es connecta a la xarxa i no té IP, la demana al servidor DHCP en
 | R | **DHCPREQUEST** | Client | El client accepta l'oferta i demana formalment aquella IP. Indica quin servidor ha triat (Server-ID), així els altres servidors saben que la seva oferta no s'ha acceptat. |
 | A | **DHCPACK** | Servidor | El servidor confirma la cessió. A partir d'aquí el client ja pot fer servir la IP durant el temps de cessió. |
 
-A la captura es veuen els 4 missatges des del client (`dhclient -v`) i, al servidor, el registre de Kea amb `DHCPDISCOVER`, `LEASE_OFFER`, `DHCPREQUEST` i `LEASE_ALLOC`:
+A les captures de `tcpdump` fetes al servidor es veuen els 4 missatges, cadascun amb el seu tipus a l'opció 53 (`DHCP-Message`). Els mateixos passos surten també al client amb `dhclient -v` (Bloc 4) i als logs de Kea (`DHCPDISCOVER`, `LEASE_OFFER`, `DHCPREQUEST`, `LEASE_ALLOC`):
 
 ![tcpdump: Discover, Offer i Request](Imatges/11a_tcpdump_discover_offer_request.png)
 
