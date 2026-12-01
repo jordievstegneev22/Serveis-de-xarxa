@@ -2,7 +2,7 @@
 
 **Descripció:** Instal·lació i configuració d'un servidor DHCP amb Kea (`kea-dhcp4`) a Ubuntu, reserva d'una IP per MAC, comprovació del servei i anàlisi del tràfic DORA amb `tcpdump`.
 
-**Estat:** en curs
+**Estat:** lliurada
 
 **Xarxa de treball:** 192.168.56.0/24 (la "x" de l'enunciat és **56**). El servidor té la IP fixa 192.168.56.2 i la interfície de xarxa interna es diu **enp0s9** (és l'equivalent a l'`eth0` de l'enunciat a la meva màquina virtual).
 

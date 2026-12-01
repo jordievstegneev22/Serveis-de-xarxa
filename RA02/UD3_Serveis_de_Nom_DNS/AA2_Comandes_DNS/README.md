@@ -2,7 +2,7 @@
 
 **Descripció:** Pràctica de consultes DNS amb les eines `dig`, `host` i `nslookup`: tipus de registres (A, MX, NS, SOA), servidors concrets, resolució inversa, seguiment de la jerarquia DNS i respostes autoritatives.
 
-**Estat:** acabat
+**Estat:** lliurada
 
 ## Fitxers
 

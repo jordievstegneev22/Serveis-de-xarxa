@@ -2,7 +2,7 @@
 
 **Descripció:** Creació d'una màquina virtual a VirtualBox, instal·lació d'Ubuntu Server 24.04 LTS pas a pas, actualització del sistema, canvi del nom de la màquina i comprovacions finals des del terminal.
 
-**Estat:** acabat
+**Estat:** lliurada
 
 ## Fitxers
 

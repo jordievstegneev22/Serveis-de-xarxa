@@ -47,10 +47,10 @@ Comandes bàsiques de DNS i diagnosi de la resolució de noms.
 | RA | UD | Tasca | Estat | Carpeta |
 | --- | --- | --- | :---: | --- |
 | RA01 | UD0 | Instal·lació i documentació d'Ubuntu Server | lliurada | [Obrir](RA01/UD0_Ubuntu_Server/Installacio_Documentacio_Ubuntu_Server/) |
-| RA01 | UD1 | Repàs de xarxes TCP/IP | en curs | [Obrir](RA01/UD1_Repas_TCP_IP/Repas_Xarxes_TCP_IP/) |
-| RA01 | UD2 | AA2 – Avaluació Server DHCP (Tasca) | en curs | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Avaluacio_Server_DHCP/) |
-| RA01 | UD2 | AA2 – Avaluació i anàlisi Kea DHCP | en curs | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Avaluacio_Analisi_Kea_DHCP/) |
-| RA02 | UD3 | AA1 – Diagnosi DNS | en curs | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA1_Diagnosi_DNS/) |
+| RA01 | UD1 | Repàs de xarxes TCP/IP | lliurada | [Obrir](RA01/UD1_Repas_TCP_IP/Repas_Xarxes_TCP_IP/) |
+| RA01 | UD2 | AA2 – Avaluació Server DHCP (Tasca) | lliurada | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Avaluacio_Server_DHCP/) |
+| RA01 | UD2 | AA2 – Avaluació i anàlisi Kea DHCP | lliurada | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Avaluacio_Analisi_Kea_DHCP/) |
+| RA02 | UD3 | AA1 – Diagnosi DNS | lliurada | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA1_Diagnosi_DNS/) |
 | RA02 | UD3 | AA2 – Comandes DNS | lliurada | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA2_Comandes_DNS/) |
 
 **Llegenda:** pendent = encara no començada · en curs = en elaboració · lliurada = entregada al Moodle

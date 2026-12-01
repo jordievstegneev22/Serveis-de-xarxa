@@ -2,7 +2,7 @@
 
 **Descripció:** Repàs d'adreçament IPv4: classes de xarxa, màscares, adreça de xarxa i broadcast, configuracions vàlides, taules d'encaminament i consulta de connexions amb `netstat`.
 
-**Estat:** en curs
+**Estat:** lliurada
 
 ## Fitxers
 

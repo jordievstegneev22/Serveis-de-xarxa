@@ -2,7 +2,7 @@
 
 **Descripció:** Píndola formativa en vídeo i mapa conceptual sobre el funcionament del DNS, i diagnosi de la resolució de noms amb `dig`, `nslookup` i mDNS.
 
-**Estat:** en curs
+**Estat:** lliurada
 
 ## Fitxers
 
