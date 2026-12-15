@@ -44,6 +44,8 @@
 
 ## Bloc 1 – Preparar Ubuntu Server
 
+Un servidor DNS ha de tenir sempre la **mateixa IP**, perquè els clients el configuren com a servidor de noms. Per això s'assigna una IP estàtica amb Netplan en lloc de fer servir DHCP. També cal un **nom complet (FQDN)**, `nsl.serveis10.test`, que és el nom amb què el servidor apareixerà a la seva pròpia zona. L'adaptador pont permet que la VM estigui a la mateixa xarxa que la resta d'equips del laboratori.
+
 ### 1.1 Adaptador de xarxa en mode pont
 
 A VirtualBox, a la configuració de la màquina → **Xarxa** → **Adaptador 1** → *Attached to*: **Adaptador pont**.
@@ -135,6 +137,13 @@ El servidor arriba a Internet: 2 paquets enviats, 2 rebuts, 0 % de pèrdua.
 
 ## Bloc 2 – Instal·lar BIND9 i reenviador absolut
 
+BIND9 és el servidor DNS més utilitzat a Linux. En aquesta pràctica fa dues feines:
+
+- **Servidor cau (recursiu):** quan un client pregunta per un domini que el servidor no coneix (per exemple `google.com`), el servidor el busca i guarda la resposta un temps.
+- **Reenviador absolut:** en lloc de buscar-ho ell mateix des dels servidors arrel, envia totes aquestes consultes a un altre DNS (8.8.8.8).
+
+L'**ACL `xarxa_local`** limita qui pot fer consultes i recursió: només el mateix servidor i la xarxa 192.168.2.0/24. Així el servidor no queda obert a qualsevol equip. `allow-transfer { none; }` impedeix que ningú copiï les zones, tret que s'autoritzi a cada zona.
+
 ### 2.1 Actualitzar repositoris
 
 ```bash
@@ -192,6 +201,8 @@ options {
     dnssec-validation no;
 };
 ```
+
+No s'ha posat `forward only;`: el professor va confirmar que aquesta configuració és vàlida per a la pràctica.
 
 ### 2.5 Validar la configuració i reiniciar
 
@@ -253,6 +264,23 @@ Configuració final: ACL `xarxa_local` (127.0.0.0/8 i 192.168.2.0/24), recursió
 
 ## Bloc 3 – Zones directa i inversa
 
+Una **zona** és la part de l'espai de noms de la qual el servidor és responsable (és **autoritatiu**).
+
+- **Zona directa** (`serveis10.test`): tradueix noms a IP (registres `A`).
+- **Zona inversa** (`2.168.192.in-addr.arpa`): tradueix IP a noms (registres `PTR`). El nom es forma invertint els tres primers octets de la xarxa.
+
+Registres utilitzats:
+
+- **SOA:** dades de la zona: servidor primari, correu de l'administrador (`admin.serveis10.test.`) i temporitzadors. El **serial** s'ha d'incrementar cada vegada que es modifica la zona, perquè els secundaris sàpiguen que hi ha canvis.
+- **NS:** indica quin servidor és autoritatiu per a la zona.
+- **A:** nom → IP.
+- **CNAME:** àlies (`server` és un altre nom de `nsl`).
+- **PTR:** IP → nom.
+
+El **punt final** als noms (`nsl.serveis10.test.`) indica que és un nom complet; sense punt, BIND hi afegiria el nom de la zona.
+
+Als `dig`, el flag **`aa`** (*authoritative answer*) demostra que la resposta ve del servidor que té la zona, i no de la memòria cau.
+
 ### 3.1 Carpeta de zones
 
 ```bash
@@ -272,11 +300,14 @@ zone "serveis10.test" {
     type primary;
     file "/etc/bind/zones/db.serveis10.test";
     allow-transfer { 192.168.2.22; };
+    notify yes;
 };
 
 zone "2.168.192.in-addr.arpa" {
     type primary;
     file "/etc/bind/zones/db.192.168.2";
+    allow-transfer { 192.168.2.22; };
+    notify yes;
 };
 ```
 
@@ -363,6 +394,20 @@ sudo named-checkconf -z && sudo rndc reload
 
 ## Bloc 4 – Zona secundària i transferències
 
+Una **zona secundària** és una còpia de només lectura d'una zona que es manté a un altre servidor (el **primari**). Serveix per tenir redundància: si el primari cau, el secundari continua responent.
+
+- El primari ha d'autoritzar el secundari amb **`allow-transfer`**. Si no, la còpia es rebutja.
+- **`notify yes`** avisa els secundaris quan la zona canvia.
+- La còpia es fa amb una **transferència de zona (AXFR)**, pel port 53 TCP.
+- El secundari compara el **serial**: si el del primari és més alt, torna a descarregar la zona.
+
+L'opció **`+norecurse`** del `dig` obliga el servidor a respondre només amb el que té ell mateix. Si respon amb `aa` i el mateix serial, vol dir que té una còpia de la zona.
+
+| Zona | Primari | Secundari |
+| --- | --- | --- |
+| `serveis10.test` | El meu servidor (192.168.2.10) | Servidor del company (192.168.2.22) |
+| `waytoit.test` | Servidor del professor (192.168.2.254) | El meu servidor (192.168.2.10) |
+
 ### 4.1 La meva zona és autoritativa
 
 ```bash
@@ -425,6 +470,8 @@ Amb el registre NS passa el mateix: sense `aa`, `ANSWER: 0` i 13 servidors arrel
 ---
 
 ## Bloc 5 – Reenviador condicional (`escolapia.cat`)
+
+Un **reenviador condicional** només s'aplica a un domini concret. Les consultes de `escolapia.cat` no van a 8.8.8.8 (el reenviador absolut), sinó directament al servidor DNS indicat. És útil, per exemple, per resoldre dominis interns d'una altra organització. Es configura com una zona de tipus **`forward`**.
 
 A `/etc/bind/named.conf.local` (primer amb la IP del PDF, 81.88.57.102, i després amb 81.88.63.48):
 
@@ -506,6 +553,8 @@ nslookup
 ---
 
 ## Bloc 6 – Client Zorin
+
+L'objectiu és comprovar que **un altre equip de la xarxa** pot fer servir el servidor. Per això el client té com a DNS la IP del servidor (192.168.2.10) i es fan les mateixes proves que al servidor: un nom propi, una consulta inversa, un domini extern (reenviador absolut) i `escolapia.cat` (reenviador condicional).
 
 ### 6.1 Configurar la xarxa amb `nmtui`
 
@@ -608,6 +657,16 @@ El reenviador condicional funciona des del client: `NOERROR` amb `dns1.nominalia
 
 ## Bloc 7 – Diagnosi d'errors
 
+Per diagnosticar s'ha seguit sempre el mateix mètode: **primer comprovar la sintaxi** (`named-checkconf`, `named-checkzone`), **després el servei** (`systemctl status`, `journalctl`) i **finalment la xarxa** (`ping`, `ip route`, `dig` directe a un altre servidor). Així es pot saber si el problema és de la configuració pròpia o d'un equip extern.
+
+Significat de les respostes de `dig`:
+
+- **NOERROR:** tot correcte.
+- **NXDOMAIN:** el nom no existeix a la zona.
+- **SERVFAIL:** el servidor no ha pogut obtenir la resposta.
+- **REFUSED:** el servidor no permet la consulta (ACL).
+- **connection refused:** al port 53 d'aquell equip no hi ha cap servei DNS escoltant.
+
 ### E01 – Hostname mal escrit (`snl`)
 
 ![hostname snl](img/7_errors/e01_hostname_mal_escrit_snl.png)
@@ -690,11 +749,11 @@ La ruta cap a 192.168.2.254 surt per `enp0s3` amb origen 192.168.2.10 i el `ping
 
 ![IP 192.168.2.10 sense conflicte](img/7_errors/e08_ip_192.168.2.10_sense_conflicte.png)
 
-Ping a 192.168.2.10 des de l'amfitrió Windows: `Request timed out`. Es va fer servir per descartar que la IP del servidor estigués duplicada a la xarxa.
+Ping a 192.168.2.10 des de l'amfitrió Windows amb l'Ubuntu apagat: `Request timed out`. **Aquesta prova no és concloent**, perquè després vaig comprovar que l'amfitrió no arriba a la xarxa 192.168.2.0/24 (tampoc respon el client 192.168.2.210). El que sí descarta un problema propi és que el `ping` a 192.168.2.254 respon i la ruta surt per `enp0s3`.
 
 | Problema | Comprovació | Causa | Solució |
 | --- | --- | --- | --- |
-| La zona `waytoit.test` no es transfereix i no es crea `db.waytoit.test`. | Log de `named`, `dig` UDP i TCP al port 53 de 192.168.2.254 (`connection refused`), `ip route get` (surt per `enp0s3`), `ping` (respon) i comprovació que 192.168.2.10 no està duplicada. | La configuració pròpia és correcta; el servidor primari 192.168.2.254 no accepta connexions DNS al port 53. | Pendent del professor (servidor primari). |
+| La zona `waytoit.test` no es transfereix i no es crea `db.waytoit.test`. | Log de `named`, `dig` UDP i TCP al port 53 de 192.168.2.254 (`connection refused`), `ip route get` (surt per `enp0s3`), `ping` (respon) i un intent (no concloent) de descartar IP duplicada. | La configuració pròpia és correcta; el servidor primari 192.168.2.254 no accepta connexions DNS al port 53. | Pendent del professor (servidor primari). |
 
 ### E09–E10 – El Zorin no té IP
 
