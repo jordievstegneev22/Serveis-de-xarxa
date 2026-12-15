@@ -40,7 +40,7 @@ Configuració d'un servidor DHCP amb Kea i avaluació del servei.
 
 ### UD3 – Serveis de nom (DNS)
 
-Comandes bàsiques de DNS i diagnosi de la resolució de noms.
+Comandes bàsiques de DNS, diagnosi de la resolució de noms i servidor DNS BIND9 a Ubuntu Server.
 
 ## Tasques
 
@@ -52,6 +52,7 @@ Comandes bàsiques de DNS i diagnosi de la resolució de noms.
 | RA01 | UD2 | AA2 – Avaluació i anàlisi Kea DHCP | lliurada | [Obrir](RA01/UD2_Serveis_DHCP/AA2_Avaluacio_Analisi_Kea_DHCP/) |
 | RA02 | UD3 | AA1 – Diagnosi DNS | lliurada | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA1_Diagnosi_DNS/) |
 | RA02 | UD3 | AA2 – Comandes DNS | lliurada | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA2_Comandes_DNS/) |
+| RA02 | UD3 | AA3 – Servidor Linux DNS BIND | lliurada | [Obrir](RA02/UD3_Serveis_de_Nom_DNS/AA3_DNS_BIND/README.md) |
 
 **Llegenda:** pendent = encara no començada · en curs = en elaboració · lliurada = entregada al Moodle
 
